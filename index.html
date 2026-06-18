@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>6月份小程序数据驾驶舱</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Mini Program Operations</p>
+          <h1>6月份小程序数据驾驶舱</h1>
+          <div class="source-line" id="sourceLine"></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="saveBtn" title="保存编辑">保存</button>
+          <button class="icon-button" id="exportBtn" title="导出当前数据">导出</button>
+          <button class="icon-button" id="importBtn" title="导入已导出的数据">导入</button>
+          <button class="icon-button ghost" id="resetBtn" title="恢复源表数据">恢复</button>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+      </header>
+
+      <section class="filters" aria-label="筛选">
+        <label>
+          指标
+          <select id="metricSelect"></select>
+        </label>
+        <label>
+          日期
+          <select id="dateSelect"></select>
+        </label>
+        <label>
+          周日期
+          <select id="weekDateSelect"></select>
+        </label>
+        <label>
+          负责人
+          <select id="ownerSelect"></select>
+        </label>
+        <label>
+          状态
+          <select id="statusSelect"></select>
+        </label>
+        <label class="search-field">
+          品牌
+          <input id="searchInput" type="search" placeholder="搜索品牌" />
+        </label>
+      </section>
+
+      <main>
+        <section class="kpi-grid" id="kpiGrid" aria-label="核心指标"></section>
+
+        <section class="dashboard-grid" aria-label="图表">
+          <article class="panel trend-panel">
+            <div class="panel-heading">
+              <h2>每日趋势</h2>
+              <span id="dailyChartMeta"></span>
+            </div>
+            <div class="chart" id="dailyTrendChart"></div>
+          </article>
+
+          <article class="panel ranking-panel">
+            <div class="panel-heading">
+              <h2>每日新用户订单排行榜</h2>
+              <span id="ownerRankMeta"></span>
+            </div>
+            <div id="ownerRankList" class="rank-list"></div>
+          </article>
+
+          <article class="panel weekly-panel">
+            <div class="panel-heading">
+              <h2>周度负责人对比</h2>
+              <span id="weeklyChartMeta"></span>
+            </div>
+            <div class="chart" id="weeklyOwnerChart"></div>
+          </article>
+
+          <article class="panel mover-panel">
+            <div class="panel-heading">
+              <h2>品牌环比波动</h2>
+              <span id="moverMeta"></span>
+            </div>
+            <div id="moverList" class="mover-list"></div>
+          </article>
+
+          <article class="panel rent-panel">
+            <div class="panel-heading">
+              <h2>租号数据</h2>
+              <span id="rentMeta"></span>
+            </div>
+            <div id="rentStats" class="rent-stats"></div>
+          </article>
+
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="数据表">
+          <button class="tab active" data-target="dailySection" role="tab">每日明细</button>
+          <button class="tab" data-target="weeklySection" role="tab">每周明细</button>
+        </div>
+
+        <section class="table-section active" id="dailySection">
+          <div class="section-heading">
+            <div>
+              <h2>每日数据环比</h2>
+              <span id="dailyCount"></span>
+            </div>
+            <button class="secondary-button" id="addDailyBtn">新增每日行</button>
+          </div>
+          <div class="table-wrap">
+            <table id="dailyTable"></table>
+          </div>
+        </section>
+
+        <section class="table-section" id="weeklySection">
+          <div class="section-heading">
+            <div>
+              <h2>每周品牌环比</h2>
+              <span id="weeklyCount"></span>
+            </div>
+            <button class="secondary-button" id="addWeeklyBtn">新增每周行</button>
+          </div>
+          <div class="table-wrap">
+            <table id="weeklyTable"></table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
